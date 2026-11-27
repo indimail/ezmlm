@@ -118,8 +118,8 @@ echo -n "Build RPM for ezmlm-"$version"-1."$release" (Y/N) - "
 read key
 if [ " $key" = " Y" -o " $key" = " y" ] ; then
 	tmprel=`cat ezmlm-x/conf-release 2>/dev/null`
-	if [ ! " $tmprel" = " 1.$release" ] ; then
-		echo 1.$release > ezmlm-x/conf-release
+	if [ ! " $tmprel" = " $release" ] ; then
+		echo $release > ezmlm-x/conf-release
 		cd ezmlm-x
 		make -s ezmlm.spec
 		cp ezmlm.spec /tmp
@@ -138,6 +138,7 @@ if [ " $key" = " Y" -o " $key" = " y" ] ; then
 	if [ $? -eq 0 ] ; then
 		/bin/rm -f /tmp/ezmlm.spec
 		build_arch=`rpmbuild --showrc|grep "^build arch" | awk '{print $4}'`
+		echo $rpmbuild/RPMS/$build_arch/ezmlm-"$version"-"1.$release".$dist.$build_arch.rpm
 		rpm --addsign $rpmbuild/RPMS/$build_arch/ezmlm-"$version"-"1.$release".$dist.$build_arch.rpm
 		rpm --addsign $rpmbuild/SRPMS/ezmlm-"$version"-"1.$release".$dist.src.rpm
 		echo -n "RPM lint for ezmlm-"$version"-1."$release" (Y/N) - "
