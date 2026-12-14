@@ -165,6 +165,8 @@ getconf.o: \
 compile getconf.c getconf.h slurp.h
 	./compile getconf.c
 
+install-strip: install
+
 install: \
 load install.o 
 	./load install -lqmail
